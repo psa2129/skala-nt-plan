@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>냉털플랜 - 내 계정</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="account">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo-box">
+        <div><img src="../images/nt-logo.png" alt="냉털플랜 로고" class="logo-image" style="width: 40px; height: 40px;" /></div>
+        <div class="logo-text">
+          <h2>냉털플랜</h2>
+          <p>NaengTerl Plan</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link" href="./dashboard.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="3" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect></svg></span><span>대시보드</span></a>
+        <a class="nav-link" href="./fridge.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><path d="M6 11H18" stroke="currentColor" stroke-width="2"></path><path d="M10 7H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span>냉장고 관리</span></a>
+        <a class="nav-link" href="./recipes.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10C8 6.68629 10.6863 4 14 4C17.3137 4 20 6.68629 20 10V11H4V10C4 7.79086 5.79086 6 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M6 11H18V16C18 18.2091 16.2091 20 14 20H10C7.79086 20 6 18.2091 6 16V11Z" stroke="currentColor" stroke-width="2"></path></svg></span><span>레시피 추천</span></a>
+        <a class="nav-link" href="./shopping.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="19" r="1.5" fill="currentColor"></circle><circle cx="17" cy="19" r="1.5" fill="currentColor"></circle><path d="M3 4H5L7.4 14.5C7.60999 15.3562 8.37654 16 9.25811 16H17.6C18.5127 16 19.2976 15.3112 19.418 14.4065L20.4 7H6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>장보기 리스트</span></a>
+        <a class="nav-link" href="./weekly-plan.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2"></rect><path d="M8 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M4 10H20" stroke="currentColor" stroke-width="2"></path></svg></span><span>주간 식단</span></a>
+        <a class="nav-link active" href="./account.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"></circle><path d="M5 20C5 16.6863 7.68629 14 11 14H13C16.3137 14 19 16.6863 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span>내 계정</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <button type="button" class="btn secondary sidebar-logout" data-logout-button>로그아웃</button>
+    </aside>
+
+    <main class="content">
+      <div class="page-toolbar">
+        <div class="page-header">
+          <div class="page-badge">👤 냉털플랜</div>
+          <h1>내 계정</h1>
+          <p>현재 로그인한 계정 정보를 확인하고, 프로필을 간단히 수정할 수 있습니다.</p>
+        </div>
+        <a href="./dashboard.html" class="header-account-link">
+          <span class="header-account-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M5 20C5 16.6863 7.68629 14 11 14H13C16.3137 14 19 16.6863 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          대시보드로
+        </a>
+      </div>
+
+      <section class="account-hero">
+        <div class="account-avatar">계정</div>
+        <div>
+          <h2 id="account-name-hero">사용자</h2>
+          <p id="account-email-hero">email@example.com</p>
+        </div>
+      </section>
+
+      <section class="grid-4">
+        <div class="card stat-card">
+          <div class="label">보유 재료</div>
+          <div id="account-fridge-count" class="value">0</div>
+          <div class="sub">등록된 식재료 수</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">남은 장보기</div>
+          <div id="account-shopping-count" class="value">0</div>
+          <div class="sub">아직 구매 전인 항목</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">임박 재료</div>
+          <div id="account-urgent-count" class="value">0</div>
+          <div class="sub">3일 이내 소진 권장</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">레시피 수</div>
+          <div id="account-recipe-count" class="value">0</div>
+          <div class="sub">현재 추천 기반 데이터</div>
+        </div>
+      </section>
+
+      <section class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <div class="section-title">프로필 정보</div>
+          <form id="account-form" class="account-form">
+            <div class="input-group">
+              <label for="account-nickname">닉네임</label>
+              <input id="account-nickname" type="text" placeholder="닉네임 입력" />
+            </div>
+            <div class="input-group">
+              <label for="account-email">이메일</label>
+              <input id="account-email" type="email" readonly />
+            </div>
+            <div class="input-group">
+              <label for="account-created-at">가입일</label>
+              <input id="account-created-at" type="text" readonly />
+            </div>
+            <label class="checkbox-row account-checkbox">
+              <input id="account-remember" type="checkbox" disabled />
+              <span>로그인 상태 유지 사용 중</span>
+            </label>
+            <div class="modal-actions" style="margin-top:0;">
+              <button type="submit" class="btn">정보 저장</button>
+            </div>
+          </form>
+          <p id="account-message" style="display:none; margin:16px 0 0;"></p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">계정 관리</div>
+          <div class="account-action-list">
+            <div class="account-action-card">
+              <strong>로그인 정보 확인</strong>
+              <p>현재 이메일 계정과 로그인 유지 상태를 확인할 수 있습니다.</p>
+            </div>
+            <div class="account-action-card">
+              <strong>서비스 이용 현황</strong>
+              <p>냉장고, 장보기, 레시피 데이터를 한 번에 요약해서 확인합니다.</p>
+            </div>
+            <div class="account-action-card">
+              <strong>관리자 화면 설계</strong>
+              <p>발표 및 설계 문서용으로 구성한 관리자 운영 화면 시안을 확인할 수 있습니다.</p>
+              <a href="./admin.html" class="btn secondary" style="margin-top:16px;">관리자 화면 보기</a>
+            </div>
+            <div class="account-action-card danger">
+              <strong>로그아웃</strong>
+              <p>공용 PC를 사용 중이라면 로그아웃 후 종료하는 것을 권장합니다.</p>
+              <button id="account-logout-button" type="button" class="btn secondary sidebar-logout">로그아웃</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>내 계정에서 프로필 상태를 확인하고 더 편하게 냉장고 관리를 이어가보세요.</p>
+        <span>© 2026 NaengTerl Plan. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

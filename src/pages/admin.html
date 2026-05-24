@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>냉털플랜 - 관리자 화면</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="admin">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo-box">
+        <div><img src="../images/nt-logo.png" alt="냉털플랜 로고" class="logo-image" style="width: 40px; height: 40px;" /></div>
+        <div class="logo-text">
+          <h2>냉털플랜</h2>
+          <p>NaengTerl Plan</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link" href="./dashboard.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="3" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect></svg></span><span>대시보드</span></a>
+        <a class="nav-link" href="./fridge.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><path d="M6 11H18" stroke="currentColor" stroke-width="2"></path><path d="M10 7H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span>냉장고 관리</span></a>
+        <a class="nav-link" href="./recipes.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10C8 6.68629 10.6863 4 14 4C17.3137 4 20 6.68629 20 10V11H4V10C4 7.79086 5.79086 6 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M6 11H18V16C18 18.2091 16.2091 20 14 20H10C7.79086 20 6 18.2091 6 16V11Z" stroke="currentColor" stroke-width="2"></path></svg></span><span>레시피 추천</span></a>
+        <a class="nav-link" href="./shopping.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="19" r="1.5" fill="currentColor"></circle><circle cx="17" cy="19" r="1.5" fill="currentColor"></circle><path d="M3 4H5L7.4 14.5C7.60999 15.3562 8.37654 16 9.25811 16H17.6C18.5127 16 19.2976 15.3112 19.418 14.4065L20.4 7H6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>장보기 리스트</span></a>
+        <a class="nav-link" href="./weekly-plan.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2"></rect><path d="M8 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M4 10H20" stroke="currentColor" stroke-width="2"></path></svg></span><span>주간 식단</span></a>
+        <a class="nav-link active" href="./admin.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3L19 7V12C19 16.4183 16.3137 20.4183 12 22C7.68629 20.4183 5 16.4183 5 12V7L12 3Z" stroke="currentColor" stroke-width="2"></path><path d="M9.5 12L11 13.5L14.5 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>관리자 화면</span></a>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>설계 메모</h3>
+        <p>현재 페이지는 발표 및 화면 설계용 관리자 시안입니다.</p>
+        <a href="./account.html">내 계정으로 돌아가기</a>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+      <button type="button" class="btn secondary sidebar-logout" data-logout-button>로그아웃</button>
+    </aside>
+
+    <main class="content">
+      <div class="page-toolbar">
+        <div class="page-header">
+          <div class="page-badge">🛠️ 냉털플랜</div>
+          <h1>관리자 운영 화면</h1>
+          <p>회원, 레시피, 운영 상태, 예외 시나리오를 한눈에 점검할 수 있는 관리자용 화면 시안입니다.</p>
+        </div>
+        <a href="./account.html" class="header-account-link">
+          <span class="header-account-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M5 20C5 16.6863 7.68629 14 11 14H13C16.3137 14 19 16.6863 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          내 계정
+        </a>
+      </div>
+
+      <section class="admin-hero">
+        <div class="admin-avatar">ADM</div>
+        <div>
+          <h2>서비스 운영 현황</h2>
+          <p>핵심 데이터 상태와 예외 상황을 빠르게 확인하고, 회원/레시피 관리 화면 흐름을 검토할 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <div class="card stat-card">
+          <div class="label">전체 회원</div>
+          <div class="value">128</div>
+          <div class="sub">최근 7일 신규 14명</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">등록 레시피</div>
+          <div class="value">37</div>
+          <div class="sub">노출 중 34개</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">장보기 항목</div>
+          <div class="value">62</div>
+          <div class="sub">미완료 기준</div>
+        </div>
+      </section>
+
+      <section class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <div class="section-title">회원 관리</div>
+          <p class="section-helper">가입 상태와 최근 활동을 기준으로 계정을 점검합니다.</p>
+          <div class="admin-table-wrap">
+            <table class="admin-mini-table">
+              <thead>
+                <tr>
+                  <th>회원</th>
+                  <th>가입일</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>user01@test.com</td>
+                  <td>2026-04-02</td>
+                  <td><span class="admin-chip green">정상</span></td>
+                </tr>
+                <tr>
+                  <td>fresh@test.com</td>
+                  <td>2026-04-08</td>
+                  <td><span class="admin-chip blue">신규</span></td>
+                </tr>
+                <tr>
+                  <td>dup-email@test.com</td>
+                  <td>검토 필요</td>
+                  <td><span class="admin-chip amber">중복 요청</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">레시피 데이터 관리</div>
+          <p class="section-helper">대표 이미지, 난이도, 재료 매칭 구조를 중심으로 검수합니다.</p>
+          <div class="admin-action-grid">
+            <div class="admin-action-panel">
+              <strong>노출 중 레시피</strong>
+              <p>김치볶음밥, 대파 계란국, 감자 오믈렛 등 핵심 메뉴 운영</p>
+            </div>
+            <div class="admin-action-panel">
+              <strong>이미지 점검</strong>
+              <p>썸네일 비율, 카드 정렬, 상세 대표 이미지 노출 상태 확인</p>
+            </div>
+            <div class="admin-action-panel">
+              <strong>메타데이터 점검</strong>
+              <p>조리 시간, 인분, 칼로리, 난이도 누락 여부 확인</p>
+            </div>
+            <div class="admin-action-panel">
+              <strong>매칭 로직 검토</strong>
+              <p>보유 재료 기준 매칭률과 부족 재료 계산 결과 확인</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <div class="section-title">운영 상태</div>
+          <p class="section-helper">주요 기능별 운영 지표를 한 번에 확인합니다.</p>
+          <div class="admin-status-list">
+            <div class="admin-status-row">
+              <strong>인증 시스템</strong>
+              <span class="admin-chip green">정상</span>
+            </div>
+            <div class="admin-status-row">
+              <strong>냉장고 관리</strong>
+              <span class="admin-chip green">정상</span>
+            </div>
+            <div class="admin-status-row">
+              <strong>레시피 추천</strong>
+              <span class="admin-chip green">정상</span>
+            </div>
+            <div class="admin-status-row">
+              <strong>장보기 자동 생성</strong>
+              <span class="admin-chip blue">모니터링</span>
+            </div>
+            <div class="admin-status-row">
+              <strong>주간 식단 편집</strong>
+              <span class="admin-chip green">정상</span>
+            </div>
+          </div>
+        </div>
+        <div class="card admin-log-card">
+          <div class="section-title">운영 로그</div>
+          <p class="section-helper">최근 운영 이벤트와 검토 포인트를 기록합니다.</p>
+          <div class="admin-log-list">
+            <div class="admin-log-item">
+              <span class="admin-log-time">09:10</span>
+              <div>
+                <strong>레시피 이미지 검수 완료</strong>
+                <p>추천 카드 및 상세 페이지 썸네일 비율 점검 반영</p>
+              </div>
+            </div>
+            <div class="admin-log-item">
+              <span class="admin-log-time">10:25</span>
+              <div>
+                <strong>장보기 자동 생성 로직 확인</strong>
+                <p>중복 재료 묶음 처리 및 체크리스트 연동 상태 검토</p>
+              </div>
+            </div>
+            <div class="admin-log-item">
+              <span class="admin-log-time">11:40</span>
+              <div>
+                <strong>예외 시나리오 문서화</strong>
+                <p>가입 실패, 인증 만료, 빈 결과 화면 대응 흐름 정리</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>관리자 화면은 현재 구현 서비스의 운영/검수 관점을 설명하기 위한 설계 시안입니다.</p>
+        <span>© 2026 NaengTerl Plan. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+openapi: 3.0.3
+info:
+  title: NaengTerl Plan API
+  version: 1.1.0
+  description: |
+    현재 냉털플랜 프론트엔드 데모 기준으로 정리한 API 명세입니다.
+    실제 서비스는 백엔드 없이 브라우저 localStorage/sessionStorage로 동작하지만,
+    화면 기능을 서버 API로 치환할 때 바로 사용할 수 있도록 현재 구현 상태에 맞춰 문서를 정리했습니다.
+
+    반영 기준
+    - 로그인/회원가입/로그아웃
+    - 대시보드 핵심 지표, 추천 레시피, 주간 식단 미리보기
+    - 냉장고 재료 등록/조회/수정/삭제
+    - 레시피 목록/상세/연관 레시피/부족 재료 장보기 추가
+    - 장보기 목록 수동 추가, 완료 체크, 삭제, 자동 생성
+    - 주간 식단 조회, 식사 슬롯 변경, 슬롯 교체, 주간 체크리스트, 장보기 자동 추가
+
+servers:
+  - url: http://localhost:8080
+    description: 서버 연동 시 사용하는 예시 엔드포인트
+
+tags:
+  - name: Auth
+  - name: Account
+  - name: Dashboard
+  - name: Fridge
+  - name: Recipes
+  - name: Shopping
+  - name: WeeklyPlan
+
+paths:
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: 회원가입
+      description: 이메일, 비밀번호, 닉네임으로 신규 회원을 등록합니다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+      responses:
+        '201':
+          description: 회원가입 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignupResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: 로그인
+      description: 로그인 성공 시 현재 세션 사용자 정보를 반환합니다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: 로그인 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: 비밀번호 불일치
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 가입된 회원 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: 로그아웃
+      responses:
+        '200':
+          description: 로그아웃 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: 현재 로그인 사용자 조회
+      responses:
+        '200':
+          description: 현재 세션 사용자
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /account:
+    get:
+      tags: [Account]
+      summary: 내 계정 정보 조회
+      responses:
+        '200':
+          description: 계정 정보 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountProfileResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags: [Account]
+      summary: 닉네임 수정
+      description: 현재 서비스에서는 닉네임만 수정할 수 있습니다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAccountRequest'
+      responses:
+        '200':
+          description: 계정 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountProfileResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dashboard/summary:
+    get:
+      tags: [Dashboard]
+      summary: 대시보드 핵심 지표 조회
+      responses:
+        '200':
+          description: 핵심 지표와 안내 문구
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummaryResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dashboard/recommendations:
+    get:
+      tags: [Dashboard]
+      summary: 대시보드 추천 레시피 조회
+      responses:
+        '200':
+          description: 매칭률 기준 상위 추천 레시피
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecipeCard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dashboard/weekly-plan:
+    get:
+      tags: [Dashboard]
+      summary: 대시보드 주간 식단 미리보기 조회
+      responses:
+        '200':
+          description: 주간 식단 미리보기
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyPlanResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /fridge-items:
+    get:
+      tags: [Fridge]
+      summary: 냉장고 재료 목록 조회
+      parameters:
+        - $ref: '#/components/parameters/SearchQuery'
+        - name: category
+          in: query
+          description: 카테고리 필터
+          schema:
+            type: string
+            example: 채소
+      responses:
+        '200':
+          description: 냉장고 재료 목록
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FridgeItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Fridge]
+      summary: 냉장고 재료 등록
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFridgeItemRequest'
+      responses:
+        '201':
+          description: 등록 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FridgeItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /fridge-items/{fridgeItemId}:
+    patch:
+      tags: [Fridge]
+      summary: 냉장고 재료 수정
+      description: 현재 화면에서는 수량과 유통기한 수정이 주로 사용됩니다.
+      parameters:
+        - $ref: '#/components/parameters/FridgeItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFridgeItemRequest'
+      responses:
+        '200':
+          description: 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FridgeItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Fridge]
+      summary: 냉장고 재료 삭제
+      parameters:
+        - $ref: '#/components/parameters/FridgeItemId'
+      responses:
+        '200':
+          description: 삭제 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /recipes:
+    get:
+      tags: [Recipes]
+      summary: 레시피 목록 조회
+      parameters:
+        - $ref: '#/components/parameters/SearchQuery'
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+            enum: [전체, 쉬움, 보통, 어려움]
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [전체, 한식, 분식, 양식, 일식, 기타]
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [match, time, title]
+      responses:
+        '200':
+          description: 레시피 목록과 요약 정보
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /recipes/{recipeId}:
+    get:
+      tags: [Recipes]
+      summary: 레시피 상세 조회
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+      responses:
+        '200':
+          description: 레시피 상세
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeDetailResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /recipes/{recipeId}/related:
+    get:
+      tags: [Recipes]
+      summary: 연관 레시피 조회
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+      responses:
+        '200':
+          description: 현재 레시피를 제외한 추천 레시피 3개
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RelatedRecipeCard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /recipes/{recipeId}/shopping-items:
+    post:
+      tags: [Recipes]
+      summary: 부족 재료를 장보기 목록에 추가
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+      responses:
+        '201':
+          description: 추가 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingAutoCreateResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /shopping-items:
+    get:
+      tags: [Shopping]
+      summary: 장보기 목록 조회
+      responses:
+        '200':
+          description: 장보기 목록과 진행률 요약
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Shopping]
+      summary: 장보기 항목 수동 추가
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateShoppingItemRequest'
+      responses:
+        '201':
+          description: 항목 추가 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /shopping-items/{shoppingItemId}:
+    patch:
+      tags: [Shopping]
+      summary: 장보기 항목 수정 또는 완료 체크
+      parameters:
+        - $ref: '#/components/parameters/ShoppingItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateShoppingItemRequest'
+      responses:
+        '200':
+          description: 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Shopping]
+      summary: 장보기 항목 삭제
+      parameters:
+        - $ref: '#/components/parameters/ShoppingItemId'
+      responses:
+        '200':
+          description: 삭제 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /shopping-items/auto/recipes:
+    get:
+      tags: [Shopping]
+      summary: 자동 생성용 레시피 목록 조회
+      responses:
+        '200':
+          description: 자동 생성 팝업에서 사용하는 레시피 목록
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShoppingAutoRecipe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /shopping-items/auto:
+    post:
+      tags: [Shopping]
+      summary: 선택한 레시피 기준 장보기 목록 자동 생성
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateShoppingItemsFromRecipesRequest'
+      responses:
+        '201':
+          description: 자동 생성 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingAutoCreateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /weekly-plans/current:
+    get:
+      tags: [WeeklyPlan]
+      summary: 현재 주간 식단표 조회
+      responses:
+        '200':
+          description: 이번 주 식단 구성
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyPlanResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /weekly-plans/current/meals/{planKey}:
+    patch:
+      tags: [WeeklyPlan]
+      summary: 식사 슬롯 레시피 변경
+      description: 예시 planKey는 `월-아침`, `수-저녁` 형태입니다.
+      parameters:
+        - $ref: '#/components/parameters/PlanKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWeeklyMealRequest'
+      responses:
+        '200':
+          description: 식단 변경 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyMealSlot'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /weekly-plans/current/meals/swap:
+    post:
+      tags: [WeeklyPlan]
+      summary: 두 식사 슬롯 레시피 교체
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SwapWeeklyMealsRequest'
+      responses:
+        '200':
+          description: 교체 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyPlanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /weekly-plans/current/checklist:
+    get:
+      tags: [WeeklyPlan]
+      summary: 주간 장보기 체크리스트 조회
+      responses:
+        '200':
+          description: 주간 체크리스트 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyChecklistResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /weekly-plans/current/checklist/{itemName}:
+    patch:
+      tags: [WeeklyPlan]
+      summary: 체크리스트 항목 체크 상태 수정
+      parameters:
+        - $ref: '#/components/parameters/ChecklistItemName'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWeeklyChecklistItemRequest'
+      responses:
+        '200':
+          description: 체크 상태 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyChecklistItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /weekly-plans/current/shopping-items:
+    post:
+      tags: [WeeklyPlan]
+      summary: 현재 주간 식단 기준 부족 재료를 장보기 목록에 추가
+      responses:
+        '201':
+          description: 장보기 자동 추가 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingAutoCreateResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  parameters:
+    SearchQuery:
+      name: q
+      in: query
+      description: 검색어
+      schema:
+        type: string
+    RecipeId:
+      name: recipeId
+      in: path
+      required: true
+      schema:
+        type: integer
+    FridgeItemId:
+      name: fridgeItemId
+      in: path
+      required: true
+      schema:
+        type: integer
+    ShoppingItemId:
+      name: shoppingItemId
+      in: path
+      required: true
+      schema:
+        type: integer
+    PlanKey:
+      name: planKey
+      in: path
+      required: true
+      description: 요일-식사 조합 키
+      schema:
+        type: string
+        example: 월-아침
+    ChecklistItemName:
+      name: itemName
+      in: path
+      required: true
+      description: 체크리스트 항목명
+      schema:
+        type: string
+        example: 김치
+
+  responses:
+    BadRequest:
+      description: 잘못된 요청
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: 로그인 필요
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: 리소스를 찾을 수 없음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: 중복 또는 충돌
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    MessageResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: 처리되었습니다.
+
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: BAD_REQUEST
+        message:
+          type: string
+          example: 잘못된 요청입니다.
+
+    SignupRequest:
+      type: object
+      required: [email, password, passwordConfirm, nickname]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        passwordConfirm:
+          type: string
+        nickname:
+          type: string
+
+    SignupResponse:
+      type: object
+      required: [message, email]
+      properties:
+        message:
+          type: string
+          example: 회원가입이 완료되었습니다.
+        email:
+          type: string
+          format: email
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        rememberSession:
+          type: boolean
+
+    LoginResponse:
+      type: object
+      required: [user]
+      properties:
+        user:
+          $ref: '#/components/schemas/SessionUser'
+
+    SessionUser:
+      type: object
+      required: [email, nickname, isLoggedIn, rememberSession]
+      properties:
+        email:
+          type: string
+          format: email
+        nickname:
+          type: string
+        isLoggedIn:
+          type: boolean
+        rememberSession:
+          type: boolean
+
+    MemberProfile:
+      type: object
+      required: [id, email, nickname, createdAt]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+          format: email
+        nickname:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    AccountStats:
+      type: object
+      required: [fridgeCount, shoppingCount, urgentCount, recipeCount]
+      properties:
+        fridgeCount:
+          type: integer
+        shoppingCount:
+          type: integer
+        urgentCount:
+          type: integer
+        recipeCount:
+          type: integer
+
+    AccountProfileResponse:
+      type: object
+      required: [user, stats]
+      properties:
+        user:
+          allOf:
+            - $ref: '#/components/schemas/SessionUser'
+            - type: object
+              properties:
+                createdAt:
+                  type: string
+                  format: date-time
+                  nullable: true
+        stats:
+          $ref: '#/components/schemas/AccountStats'
+
+    UpdateAccountRequest:
+      type: object
+      required: [nickname]
+      properties:
+        nickname:
+          type: string
+
+    DashboardSummaryResponse:
+      type: object
+      required: [nickname, fridgeItemCount, recommendedRecipeCount, shoppingRemainingCount, sidebarMessage]
+      properties:
+        nickname:
+          type: string
+        fridgeItemCount:
+          type: integer
+        recommendedRecipeCount:
+          type: integer
+        shoppingRemainingCount:
+          type: integer
+        sidebarMessage:
+          type: string
+
+    FridgeItem:
+      type: object
+      required: [id, name, category, quantity, unit, expirationDate, status]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        quantity:
+          type: string
+        unit:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [임박, 주의, 안전]
+
+    CreateFridgeItemRequest:
+      type: object
+      required: [name, category, quantity, unit, expirationDate]
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        quantity:
+          type: string
+        unit:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+
+    UpdateFridgeItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        quantity:
+          type: string
+        unit:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+
+    RecipeThumbnail:
+      type: object
+      properties:
+        start:
+          type: string
+        end:
+          type: string
+        accent:
+          type: string
+
+    Nutrition:
+      type: object
+      required: [calories, carbs, protein, fat]
+      properties:
+        calories:
+          type: integer
+        carbs:
+          type: integer
+        protein:
+          type: integer
+        fat:
+          type: integer
+
+    RecipeAnalysis:
+      type: object
+      required: [available, missing, matchRate]
+      properties:
+        available:
+          type: array
+          items:
+            type: string
+        missing:
+          type: array
+          items:
+            type: string
+        matchRate:
+          type: integer
+
+    RecipeCard:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - imageUrl
+        - imageAlt
+        - cookingTime
+        - servings
+        - difficulty
+        - nutrition
+        - ingredients
+        - analysis
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        imageAlt:
+          type: string
+        thumbnail:
+          $ref: '#/components/schemas/RecipeThumbnail'
+        cookingTime:
+          type: string
+        servings:
+          type: string
+        difficulty:
+          type: string
+          enum: [쉬움, 보통, 어려움]
+        nutrition:
+          $ref: '#/components/schemas/Nutrition'
+        ingredients:
+          type: array
+          items:
+            type: string
+        analysis:
+          $ref: '#/components/schemas/RecipeAnalysis'
+
+    RecipeIngredientStatus:
+      type: object
+      required: [name, owned]
+      properties:
+        name:
+          type: string
+        owned:
+          type: boolean
+
+    RecipeDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/RecipeCard'
+        - type: object
+          required: [tip, steps, ingredientStatus]
+          properties:
+            tip:
+              type: string
+            steps:
+              type: array
+              items:
+                type: string
+            ingredientStatus:
+              type: array
+              items:
+                $ref: '#/components/schemas/RecipeIngredientStatus'
+
+    RelatedRecipeCard:
+      type: object
+      required: [id, title, description, imageUrl, imageAlt, cookingTime, servings]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        imageAlt:
+          type: string
+        cookingTime:
+          type: string
+        servings:
+          type: string
+
+    RecipeListSummary:
+      type: object
+      required: [perfectCount, almostCount, totalCount]
+      properties:
+        perfectCount:
+          type: integer
+        almostCount:
+          type: integer
+        totalCount:
+          type: integer
+
+    RecipeListResponse:
+      type: object
+      required: [summary, items]
+      properties:
+        summary:
+          $ref: '#/components/schemas/RecipeListSummary'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeCard'
+
+    ShoppingItem:
+      type: object
+      required: [id, name, quantity, source, checked]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        quantity:
+          type: string
+        source:
+          type: string
+        checked:
+          type: boolean
+        recipeId:
+          type: integer
+          nullable: true
+
+    CreateShoppingItemRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        quantity:
+          type: string
+          default: "1"
+
+    UpdateShoppingItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        quantity:
+          type: string
+        checked:
+          type: boolean
+
+    ShoppingSummary:
+      type: object
+      required: [total, completed, remaining, progress]
+      properties:
+        total:
+          type: integer
+        completed:
+          type: integer
+        remaining:
+          type: integer
+        progress:
+          type: integer
+
+    ShoppingListResponse:
+      type: object
+      required: [items, summary]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingItem'
+        summary:
+          $ref: '#/components/schemas/ShoppingSummary'
+
+    ShoppingAutoRecipe:
+      allOf:
+        - $ref: '#/components/schemas/RecipeCard'
+        - type: object
+          required: [missingIngredients]
+          properties:
+            missingIngredients:
+              type: array
+              items:
+                type: string
+
+    CreateShoppingItemsFromRecipesRequest:
+      type: object
+      required: [recipeIds]
+      properties:
+        recipeIds:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+
+    ShoppingAutoCreateResponse:
+      type: object
+      required: [addedCount, skippedCount, items]
+      properties:
+        addedCount:
+          type: integer
+        skippedCount:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingItem'
+
+    WeeklyMealSlot:
+      type: object
+      required: [key, label, recipe]
+      properties:
+        key:
+          type: string
+          example: 월-아침
+        label:
+          type: string
+          enum: [아침, 점심, 저녁]
+        recipe:
+          $ref: '#/components/schemas/RecipeCard'
+
+    WeeklyPlanDay:
+      type: object
+      required: [day, date, dateLabel, meals]
+      properties:
+        day:
+          type: string
+          example: 월
+        date:
+          type: string
+          format: date
+        dateLabel:
+          type: string
+          example: 4/10
+        meals:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeeklyMealSlot'
+
+    WeeklyPlanResponse:
+      type: object
+      required: [days]
+      properties:
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeeklyPlanDay'
+
+    UpdateWeeklyMealRequest:
+      type: object
+      required: [recipeId]
+      properties:
+        recipeId:
+          type: integer
+
+    SwapWeeklyMealsRequest:
+      type: object
+      required: [sourcePlanKey, targetPlanKey]
+      properties:
+        sourcePlanKey:
+          type: string
+          example: 월-아침
+        targetPlanKey:
+          type: string
+          example: 화-저녁
+
+    WeeklyChecklistItem:
+      type: object
+      required: [name, count, recipes, checked]
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+        recipes:
+          type: array
+          items:
+            type: string
+        checked:
+          type: boolean
+
+    WeeklyChecklistResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeeklyChecklistItem'
+
+    UpdateWeeklyChecklistItemRequest:
+      type: object
+      required: [checked]
+      properties:
+        checked:
+          type: boolean

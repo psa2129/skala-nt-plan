@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>냉털플랜 - 회원가입</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="signup">
+  <main class="signup-shell">
+    <section class="signup-panel">
+      <div class="login-brand">
+        <div><img src="../images/nt-logo.png" alt="NaengTerl Plan" class="login-logo-image" style="width: 60px; height: 60px;" /></div>
+        <div>
+          <p class="login-brand-subtitle">NaengTerl Plan</p>
+          <h2 class="signup-brand-title">회원가입</h2>
+        </div>
+      </div>
+
+      <div class="signup-toggle" aria-label="로그인 회원가입 전환">
+        <button type="button" class="signup-toggle-button" onclick="window.location.href='./login.html'">로그인</button>
+        <button type="button" class="signup-toggle-button active" aria-current="page">회원가입</button>
+      </div>
+
+      <form id="signup-form" class="signup-form">
+        <div class="signup-field">
+          <label for="signup-email">이메일</label>
+          <input id="signup-email" type="email" placeholder="user@test.com" autocomplete="email" />
+        </div>
+
+        <div class="signup-field">
+          <label for="signup-password">비밀번호</label>
+          <input id="signup-password" type="password" placeholder="8자 이상 입력" autocomplete="new-password" />
+        </div>
+
+        <div class="signup-field">
+          <label for="signup-password-confirm">비밀번호 확인</label>
+          <input id="signup-password-confirm" type="password" placeholder="비밀번호 다시 입력" autocomplete="new-password" />
+        </div>
+
+        <div class="signup-field">
+          <label for="signup-nickname">닉네임</label>
+          <input id="signup-nickname" type="text" placeholder="닉네임" autocomplete="nickname" />
+        </div>
+
+        <button type="submit" class="btn signup-submit">회원가입 완료</button>
+      </form>
+
+      <p id="signup-message" class="signup-message"></p>
+
+      <p class="signup-helper">
+        이미 계정이 있다면
+        <a href="./login.html" class="auth-link">로그인</a>
+        하러 가세요.
+      </p>
+
+      <footer class="page-footer signup-footer">
+        <p>회원가입 후 개인 식재료와 장보기 목록을 계속 저장해 사용할 수 있습니다.</p>
+        <span>© 2026 NaengTerl Plan. All rights reserved.</span>
+      </footer>
+    </section>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

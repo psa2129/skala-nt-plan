@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>냉털플랜 - 냉장고 관리</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="fridge">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo-box">
+        <div><img src="../images/nt-logo.png" alt="냉털플랜 로고" class="logo-image" style="width: 40px; height: 40px;" /></div>
+        <div class="logo-text">
+          <h2>냉털플랜</h2>
+          <p>NaengTerl Plan</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link" href="./dashboard.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="3" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect><rect x="14" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"></rect></svg></span><span>대시보드</span></a>
+        <a class="nav-link active" href="./fridge.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><path d="M6 11H18" stroke="currentColor" stroke-width="2"></path><path d="M10 7H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span>냉장고 관리</span></a>
+        <a class="nav-link" href="./recipes.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10C8 6.68629 10.6863 4 14 4C17.3137 4 20 6.68629 20 10V11H4V10C4 7.79086 5.79086 6 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M6 11H18V16C18 18.2091 16.2091 20 14 20H10C7.79086 20 6 18.2091 6 16V11Z" stroke="currentColor" stroke-width="2"></path></svg></span><span>레시피 추천</span></a>
+        <a class="nav-link" href="./recipe-detail.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10C8 6.68629 10.6863 4 14 4C17.3137 4 20 6.68629 20 10V11H4V10C4 7.79086 5.79086 6 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M6 11H18V16C18 18.2091 16.2091 20 14 20H10C7.79086 20 6 18.2091 6 16V11Z" stroke="currentColor" stroke-width="2"></path><path d="M12 14H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span>레시피 상세</span></a>
+        <a class="nav-link" href="./shopping.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="19" r="1.5" fill="currentColor"></circle><circle cx="17" cy="19" r="1.5" fill="currentColor"></circle><path d="M3 4H5L7.4 14.5C7.60999 15.3562 8.37654 16 9.25811 16H17.6C18.5127 16 19.2976 15.3112 19.418 14.4065L20.4 7H6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>장보기 리스트</span></a>
+        <a class="nav-link" href="./weekly-plan.html"><span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2"></rect><path d="M8 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M4 10H20" stroke="currentColor" stroke-width="2"></path></svg></span><span>주간 식단</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <button type="button" class="btn secondary sidebar-logout" data-logout-button>로그아웃</button>
+    </aside>
+
+    <main class="content">
+      <div class="page-toolbar">
+        <div class="page-header">
+          <div class="page-badge">🥬 냉털플랜</div>
+          <h1>냉장고 관리</h1>
+          <p>보유 식재료를 등록하고, 수량과 유통기한을 관리할 수 있습니다.</p>
+        </div>
+        <a href="./account.html" class="header-account-link">
+          <span class="header-account-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M5 20C5 16.6863 7.68629 14 11 14H13C16.3137 14 19 16.6863 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          내 계정
+        </a>
+      </div>
+
+      <section class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <strong style="display:block; margin-bottom:6px;">새 식재료 등록</strong>
+            <span style="color:#64748b;">이름, 카테고리, 수량, 단위, 유통기한을 팝업에서 입력할 수 있습니다.</span>
+          </div>
+          <button id="open-fridge-modal" type="button" class="btn">식재료 추가</button>
+        </div>
+        <p id="fridge-message" style="margin: 12px 0 0; color: #dc2626; display:none;"></p>
+      </section>
+
+      <section style="margin-top: 20px;" class="grid-2">
+        <div class="input-group">
+          <label for="fridge-search">검색</label>
+          <input id="fridge-search" type="text" placeholder="식재료 검색" />
+        </div>
+        <div class="input-group">
+          <label for="fridge-filter">카테고리</label>
+          <select id="fridge-filter">
+            <option>전체</option>
+            <option>채소</option>
+            <option>과일</option>
+            <option>육류</option>
+            <option>해산물</option>
+            <option>유제품</option>
+            <option>곡물</option>
+            <option>조미료</option>
+            <option>기타</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>식재료</th>
+                <th>카테고리</th>
+                <th>수량</th>
+                <th>유통기한</th>
+                <th>상태</th>
+                <th style="text-align:right;">관리</th>
+              </tr>
+            </thead>
+            <tbody id="fridge-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>보유 식재료와 유통기한을 정리해서 필요한 요리를 더 빠르게 찾아보세요.</p>
+        <span>© 2026 NaengTerl Plan. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="fridge-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="page-badge" style="margin-bottom:8px;">🥕 식재료 추가</div>
+          <h2 style="margin:0;">냉장고에 식재료 등록</h2>
+        </div>
+        <button id="close-fridge-modal" type="button" class="icon-btn">닫기</button>
+      </div>
+
+      <form id="fridge-form" class="modal-form">
+        <div class="input-group">
+          <label for="fridge-name">이름</label>
+          <input id="fridge-name" type="text" placeholder="예: 두부" />
+        </div>
+        <div class="input-group">
+          <label for="fridge-category">카테고리</label>
+          <select id="fridge-category">
+            <option value="채소">채소</option>
+            <option value="과일">과일</option>
+            <option value="육류">육류</option>
+            <option value="해산물">해산물</option>
+            <option value="유제품">유제품</option>
+            <option value="곡물">곡물</option>
+            <option value="조미료">조미료</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="modal-form-inline">
+          <div class="input-group">
+            <label for="fridge-quantity">수량</label>
+            <input id="fridge-quantity" type="text" value="1" />
+          </div>
+          <div class="input-group">
+            <label for="fridge-unit">단위</label>
+            <select id="fridge-unit">
+              <option value="개">개</option>
+              <option value="봉">봉</option>
+              <option value="팩">팩</option>
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="ml">ml</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="fridge-expiration">유통기한</label>
+          <input id="fridge-expiration" type="date" />
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-fridge-modal" type="button" class="btn secondary">취소</button>
+          <button type="submit" class="btn">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

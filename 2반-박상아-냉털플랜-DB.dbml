@@ -1,0 +1,147 @@
+TableGroup "User Domain" {
+  users
+  fridge_items
+  shopping_items
+}
+
+TableGroup "Recipe Domain" {
+  recipes
+  recipe_ingredients
+  recipe_steps
+}
+
+TableGroup "Weekly Plan Domain" {
+  weekly_plans
+  weekly_plan_meals
+  weekly_checklist_items
+}
+
+TableGroup "Admin Domain" {
+  admins
+  admin_logs
+}
+
+TableGroup "Link Tables" {
+  shopping_item_recipe_sources
+  weekly_checklist_recipe_sources
+}
+
+Table users {
+  id int [pk, increment]
+  email varchar [not null, unique]
+  password varchar [not null]
+  nickname varchar [not null]
+  created_at timestamp [not null]
+}
+
+Table fridge_items {
+  id int [pk, increment]
+  user_id int [not null]
+  name varchar [not null]
+  category varchar [not null]
+  quantity varchar [not null]
+  unit varchar [not null]
+  expiration_date date [not null]
+}
+
+Table shopping_items {
+  id int [pk, increment]
+  user_id int [not null]
+  name varchar [not null]
+  quantity varchar
+  is_completed boolean [not null]
+}
+
+Table recipes {
+  id int [pk, increment]
+  title varchar [not null]
+  description text
+  image_url text
+  cooking_time varchar [not null]
+  servings varchar [not null]
+  difficulty varchar [not null]
+  calories int [not null]
+  carbs int [not null]
+  protein int [not null]
+  fat int [not null]
+  tip text
+}
+
+Table recipe_ingredients {
+  id int [pk, increment]
+  recipe_id int [not null]
+  ingredient_name varchar [not null]
+}
+
+Table recipe_steps {
+  id int [pk, increment]
+  recipe_id int [not null]
+  step_order int [not null]
+  instruction text [not null]
+}
+
+Table weekly_plans {
+  id int [pk, increment]
+  user_id int [not null]
+  week_start_date date [not null]
+}
+
+Table weekly_plan_meals {
+  id int [pk, increment]
+  weekly_plan_id int [not null]
+  day_name varchar [not null]
+  meal_type varchar [not null]
+  recipe_id int [not null]
+}
+
+Table weekly_checklist_items {
+  id int [pk, increment]
+  weekly_plan_id int [not null]
+  item_name varchar [not null]
+  required_count int [not null]
+  is_checked boolean [not null]
+}
+
+Table admins {
+  id int [pk, increment]
+  user_id int [not null]
+}
+
+Table admin_logs {
+  id int [pk, increment]
+  admin_id int [not null]
+  log_type varchar [not null]
+  message text [not null]
+  created_at timestamp [not null]
+}
+
+Table shopping_item_recipe_sources {
+  shopping_item_id int [not null]
+  recipe_id int [not null]
+}
+
+Table weekly_checklist_recipe_sources {
+  weekly_checklist_item_id int [not null]
+  recipe_id int [not null]
+}
+
+Ref: fridge_items.user_id > users.id
+Ref: shopping_items.user_id > users.id
+Ref: weekly_plans.user_id > users.id
+
+Ref: recipe_ingredients.recipe_id > recipes.id
+Ref: recipe_steps.recipe_id > recipes.id
+
+Ref: weekly_plan_meals.weekly_plan_id > weekly_plans.id
+Ref: weekly_plan_meals.recipe_id > recipes.id
+
+Ref: weekly_checklist_items.weekly_plan_id > weekly_plans.id
+
+Ref: admins.user_id > users.id
+Ref: admin_logs.admin_id > admins.id
+
+Ref: shopping_item_recipe_sources.shopping_item_id > shopping_items.id
+Ref: shopping_item_recipe_sources.recipe_id > recipes.id
+
+Ref: weekly_checklist_recipe_sources.weekly_checklist_item_id > weekly_checklist_items.id
+Ref: weekly_checklist_recipe_sources.recipe_id > recipes.id
